@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: retail-db
+    environment:
+      MYSQL_DATABASE: retail
+      MYSQL_USER: retail
+      MYSQL_PASSWORD: retail
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      # 3307 en el host para no chocar con un MySQL local en 3306
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    container_name: retail-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/retail?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+      DB_USER: retail
+      DB_PASSWORD: retail
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

@@ -1,0 +1,25 @@
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.iml
+*.apk
+*.aab
+
+# Backend / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Docker / local
+.env
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
