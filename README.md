@@ -47,16 +47,14 @@ Desde IntelliJ: abrir `backend/pom.xml` y ejecutar `RetailApplication`.
 ## App Android
 
 1. Abrir `android/` en Android Studio.
-2. Ejecutar en un emulador. La URL por defecto es `http://10.0.2.2:8080/`.
-3. Para un dispositivo físico, compilar con la IP LAN del PC:
-
-```bash
-cd android
-./gradlew installDebug -PAPI_BASE_URL=http://192.168.1.50:8080/
-```
+2. Ejecutar en un emulador. La app usa la URL fija `http://10.0.2.2:8080/`.
+   Desde el emulador, `10.0.2.2` es el PC donde corre Docker.
 
 La app necesita el permiso `INTERNET` y tráfico cleartext habilitado para
 desarrollo local.
+
+> Proyecto académico: la app está pensada solo para el emulador de Android
+> Studio. No está configurada para usar un teléfono físico.
 
 ## Flujo de sincronización
 

@@ -18,10 +18,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
-
-        val apiBaseUrl = ((project.findProperty("API_BASE_URL") as String?)
-            ?: "http://10.0.2.2:8080/").let { if (it.endsWith("/")) it else "$it/" }
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
     buildTypes {
@@ -42,7 +38,6 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig = true
     }
     packaging {
         resources {
